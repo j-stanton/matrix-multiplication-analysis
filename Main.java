@@ -5,8 +5,9 @@ import java.util.Locale;
 public class Main {
     public static void main(String[] args) {
         int[] testSizes = {
-                32, 48, 60, 96, 128, 160, 192, 224, 256, 288, 300, 320, 384, 448, 512, 576,
-                640, 704, 768, 832, 896, 960, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048
+                32, 48, 60, 65, 96, 128, 129, 160, 192, 224, 256, 288, 300, 320, 384, 448, 501, 512,
+                576, 640, 704, 768, 777, 832, 896, 960, 1001, 1024, 1152, 1280, 1408, 1536, 1537,
+                1664, 1792, 1920, 2048, 2304, 2560, 3072
         };
 
         double[] multiplyTimes = new double[testSizes.length];
@@ -24,12 +25,6 @@ public class Main {
             for (int trial = 0; trial < numTrials; trial++) {
                 int[][] A = generateRandomMatrix(n);
                 int[][] B = generateRandomMatrix(n);
-                int[][] C = new int[n][n];
-
-                int newDim = powerOfTwo(n);
-                int[][] paddedA = padMatrix(A, newDim);
-                int[][] paddedB = padMatrix(B, newDim);
-                int[][] paddedC = padMatrix(C, newDim);
 
                 //Square Matrix Multiply
                 long start1 = System.nanoTime();
@@ -39,13 +34,13 @@ public class Main {
 
                 //Square Matrix Multiply Recursive
                 long start2 = System.nanoTime();
-                int[][] C2 = SquareMatrixMultiplyRecursive.multiply(paddedA, paddedB, newDim);
+                int[][] C2 = SquareMatrixMultiplyRecursive.multiply(A, B, n);
                 long end2 = System.nanoTime();
                 totalRecursive += (end2 - start2) / 1e6;
 
                 // Strassens Method
                 long start3 = System.nanoTime();
-                int[][] C3 = StrassensMethod.multiply(paddedA, paddedB, newDim);
+                int[][] C3 = StrassensMethod.multiply(A, B, n);
                 long end3 = System.nanoTime();
                 totalStrassen += (end3 - start3) / 1e6;
             }
@@ -84,22 +79,4 @@ public class Main {
         return matrix;
     }
 
-    private static int powerOfTwo(int n) {
-        int k = 1;
-        while (k < n) {
-            k *= 2;
-        }
-        return k;
-    }
-
-    private static int[][] padMatrix(int[][] X, int newDim) {
-        int oldDim = X.length;
-        int[][] padded = new int[newDim][newDim];
-        for (int k = 0; k < oldDim; k++) {
-            for (int j = 0; j < oldDim; j++) {
-                padded[k][j] = X[k][j];
-            }
-        }
-        return padded;
-    }
 }

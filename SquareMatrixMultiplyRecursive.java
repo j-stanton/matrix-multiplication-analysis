@@ -1,11 +1,17 @@
 public class SquareMatrixMultiplyRecursive {
     public static int[][] multiply(int [][] A, int[][] B, int n){
-        int[][] C = new int[n][n];
         if (n <= 128){
             return SquareMatrixMultiply.multiply(A, B, n);
         }
 
-        int subDim = n/2;
+        int paddedN = n + (n % 2);
+        if (paddedN != n){
+            A = padMatrix(A, paddedN);
+            B = padMatrix(B, paddedN);
+        }
+
+        int[][] C = new int[paddedN][paddedN];
+        int subDim = paddedN/2;
 
         int [][] A11 = new int[subDim][subDim];
         int [][] A12 = new int[subDim][subDim];
@@ -51,7 +57,24 @@ public class SquareMatrixMultiplyRecursive {
         join(C21,C,subDim,0);
         join(C22,C,subDim,subDim);
 
-        return C;
+        return paddedN == n ? C : cropMatrix(C, n);
+    }
+
+    private static int[][] padMatrix(int[][] X, int newDim){
+        int oldDim = X.length;
+        int[][] padded = new int[newDim][newDim];
+        for (int i = 0; i<oldDim; i++){
+            System.arraycopy(X[i], 0, padded[i], 0, oldDim);
+        }
+        return padded;
+    }
+
+    private static int[][] cropMatrix(int[][] X, int newDim){
+        int[][] cropped = new int[newDim][newDim];
+        for (int i = 0; i<newDim; i++){
+            System.arraycopy(X[i], 0, cropped[i], 0, newDim);
+        }
+        return cropped;
     }
 
     private static void join(int[][] matrixFrom, int[][] matrixTo, int x,int y){

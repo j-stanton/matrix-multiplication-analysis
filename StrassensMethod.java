@@ -4,7 +4,13 @@ public class StrassensMethod {
             return SquareMatrixMultiply.multiply(A, B, n);
         }
 
-        int subDim = n/2;
+        int paddedN = n + (n % 2);
+        if (paddedN != n){
+            A = padMatrix(A, paddedN);
+            B = padMatrix(B, paddedN);
+        }
+
+        int subDim = paddedN/2;
 
         int [][] A11 = new int[subDim][subDim];
         int [][] A12 = new int[subDim][subDim];
@@ -42,14 +48,31 @@ public class StrassensMethod {
         int [][] C12 = matrixAdd(M3, M5, subDim);
         int [][] C21 = matrixAdd(M2, M4, subDim);
         int [][] C22 = matrixAdd(matrixSubtract(matrixAdd(M1, M3, subDim), M2, subDim), M6, subDim);
-        
-        int[][] C = new int[n][n];
+
+        int[][] C = new int[paddedN][paddedN];
         join(C11, C,0,0);
         join(C12,C,0,subDim);
         join(C21,C,subDim,0);
         join(C22,C,subDim,subDim);
-        
-        return C;
+
+        return paddedN == n ? C : cropMatrix(C, n);
+    }
+
+    private static int[][] padMatrix(int[][] X, int newDim){
+        int oldDim = X.length;
+        int[][] padded = new int[newDim][newDim];
+        for (int i = 0; i<oldDim; i++){
+            System.arraycopy(X[i], 0, padded[i], 0, oldDim);
+        }
+        return padded;
+    }
+
+    private static int[][] cropMatrix(int[][] X, int newDim){
+        int[][] cropped = new int[newDim][newDim];
+        for (int i = 0; i<newDim; i++){
+            System.arraycopy(X[i], 0, cropped[i], 0, newDim);
+        }
+        return cropped;
     }
 
     private static void join(int[][] matrixFrom, int[][] matrixTo, int x,int y){
