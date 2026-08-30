@@ -16,6 +16,8 @@ public class Main {
 
         int numTrials = 5;
 
+        warmUp();
+
         for (int k = 0; k < testSizes.length; k++) {
             int n = testSizes[k];
             double totalMultiply = 0;
@@ -43,6 +45,11 @@ public class Main {
                 int[][] C3 = StrassensMethod.multiply(A, B, n);
                 long end3 = System.nanoTime();
                 totalStrassen += (end3 - start3) / 1e6;
+
+                if (!matricesEqual(C1, C2) || !matricesEqual(C1, C3)) {
+                    throw new IllegalStateException(
+                            "Result mismatch at n=" + n + ", trial=" + trial);
+                }
             }
 
             multiplyTimes[k] = totalMultiply / numTrials;
@@ -66,6 +73,32 @@ public class Main {
             System.err.println("Could not create timings.csv: " + e.getMessage());
         }
 
+    }
+
+    private static void warmUp() {
+        System.out.println("Warming up JIT...");
+        int n = 256;
+        int warmupIterations = 20;
+        for (int i = 0; i < warmupIterations; i++) {
+            int[][] A = generateRandomMatrix(n);
+            int[][] B = generateRandomMatrix(n);
+            SquareMatrixMultiply.multiply(A, B, n);
+            SquareMatrixMultiplyRecursive.multiply(A, B, n);
+            StrassensMethod.multiply(A, B, n);
+        }
+        System.out.println("Warm-up complete.");
+    }
+
+    private static boolean matricesEqual(int[][] A, int[][] B) {
+        if (A.length != B.length) {
+            return false;
+        }
+        for (int i = 0; i < A.length; i++) {
+            if (!java.util.Arrays.equals(A[i], B[i])) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static int[][] generateRandomMatrix(int dim) {

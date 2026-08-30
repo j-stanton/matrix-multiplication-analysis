@@ -1,0 +1,6 @@
+*.class
+/venv
+/graphs
+timings.csv
+threshold_sweep.csv
+/submission

@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -5,6 +6,9 @@ import numpy as np
 # Load CSV
 df = pd.read_csv("timings.csv", thousands=',')
 print(df)
+
+OUTPUT_DIR = "graphs"
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 x = df['Size']
 y_cols = ['Classical', 'Recursive', 'Strassen']
@@ -22,6 +26,7 @@ plt.legend()
 plt.grid(True)
 plt.xticks(rotation=45)
 plt.tight_layout()
+plt.savefig(os.path.join(OUTPUT_DIR, "timing.png"))
 plt.show()
 
 # --------------------------
@@ -37,6 +42,7 @@ plt.title("Log-Log Plot of Matrix Multiplication Timing")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
+plt.savefig(os.path.join(OUTPUT_DIR, "log_log.png"))
 plt.show()
 
 # --------------------------
@@ -53,6 +59,7 @@ plt.title("Matrix Multiplication Timing (Small Sizes)")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
+plt.savefig(os.path.join(OUTPUT_DIR, "small_sizes.png"))
 plt.show()
 
 # --------------------------
@@ -69,4 +76,5 @@ plt.title("Matrix Multiplication Timing (Large Sizes)")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
+plt.savefig(os.path.join(OUTPUT_DIR, "large_sizes.png"))
 plt.show()

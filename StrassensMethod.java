@@ -1,6 +1,8 @@
 public class StrassensMethod {
+    public static int baseCaseSize = 128;
+
     public static int[][] multiply(int [][] A, int[][] B, int n){
-        if (n <= 128){
+        if (n <= baseCaseSize){
             return SquareMatrixMultiply.multiply(A, B, n);
         }
 
