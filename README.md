@@ -8,7 +8,7 @@ Benchmarks three square matrix multiplication algorithms in Java and plots the t
 - **Recursive** (`SquareMatrixMultiplyRecursive.java`) — divide-and-conquer block multiply, falls back to classical for n ≤ `baseCaseSize` (public static field, default `128`).
 - **Strassen** (`StrassensMethod.java`) — Strassen's algorithm, same `baseCaseSize` fallback (default `128`).
 
-Both classes expose `baseCaseSize` so the crossover into classical multiply can be tuned per algorithm instead of being hardcoded. The default of `128` was found empirically with `ThresholdSweep.java` (see below). `n <= 1` is the floor if you override it — going lower isn't valid, since the padding logic would recurse forever on a 1×1 matrix.
+Both classes expose `baseCaseSize` so the crossover into classical multiply can be tuned per algorithm instead of being hardcoded. The default of `128` was found empirically with `ThresholdSweep.java` (see below). `n <= 1` is the floor if you override it and going lower isn't valid, since the padding logic would recurse forever on a 1×1 matrix.
 
 ## Running the benchmark
 
@@ -47,7 +47,7 @@ Reads `timings.csv` and produces:
 
 ## Finding a good base-case threshold
 
-`ThresholdSweep.java` fixes matrix size `n` at a few representative large values (512, 1024, 2048) and sweeps `baseCaseSize` (4, 8, 16, ..., 512) for each, timing Recursive and Strassen at every combination. The threshold that minimizes time for a given `n` is the crossover point — where one more level of splitting stops being worth it and it's cheaper to just run classical multiply directly.
+`ThresholdSweep.java` fixes matrix size `n` at a few representative large values (512, 1024, 2048) and sweeps `baseCaseSize` (4, 8, 16, ..., 512) for each, timing Recursive and Strassen at every combination. The threshold that minimizes time for a given `n` is the crossover point, where one more level of splitting stops being worth it and it's cheaper to just run classical multiply directly.
 
 ```bash
 javac *.java
